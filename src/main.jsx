@@ -5,6 +5,7 @@ import AddForm from "./goals/AddForm.jsx";
 import DeleteGoal from "./goals/DeleteGoal.jsx";
 import Goal from "./goals/Goal.jsx";
 import Goals from "./goals/Goals.jsx";
+import EditGoal from "./goals/EditGoal.jsx";
 
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>
@@ -14,6 +15,7 @@ createRoot(document.getElementById("root")).render(
           <Route index element={<Goals />} />
           <Route path=":goalId" element={<Goal />} />
           <Route path="add" element={<AddForm />} />
+          <Route path="edit/:goalId" element={<EditGoal />} />
           <Route path="delete/:goalId" element={<DeleteGoal />} />
         </Route>
       </Route>
