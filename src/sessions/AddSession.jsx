@@ -1,7 +1,7 @@
 
 export default function AddSession() {
 
-  const handleAddSession = async (e) {
+  const handleAddSession = async (e) => {
     e.preventDefault();
     const target = currentTarget;
     const formData = new FormData(target);
@@ -11,7 +11,8 @@ export default function AddSession() {
       headers: {
         "Content-Type": "application/json"
       },
-      credentials: "include"
+      credentials: "include",
+      body: session
     }
     const res = fetch("http://localhost:5088/sessions", options);
     try {

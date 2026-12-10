@@ -5,7 +5,7 @@ export default function Goals() {
 
   useEffect(() => {
     const fetchGoals = async () => {
-      const res = await fetch("http://localhost:5088/goals");
+      const res = await fetch("http://localhost:5088/goals", { method: "GET", credentials: "include" });
       if (res.ok) {
         const goals = await res.json();
         setGoals(goals);
