@@ -9,11 +9,15 @@ import EditGoal from "./goals/EditGoal.jsx";
 import AddSession from "./sessions/AddSession.jsx";
 import DeleteSession from "./sessions/DeleteSession.jsx";
 import EditSession from "./sessions/EditSession.jsx";
+import Register from "./account/Register.jsx";
 
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>
     <Routes>
       <Route path="/" element={<App />}>
+        <Route path="account">
+          <Route path="register" element={<Register />} />
+        </Route>
         <Route path="goals">
           <Route index element={<Goals />} />
           <Route path=":goalId" element={<Goal />} />
