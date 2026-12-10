@@ -47,6 +47,7 @@ export default function Register() {
         <input type="password" name="password" />
         <label htmlFor="confirmPassword">Confirm Password</label>
         <input type="password" name="confirmPassword" />
+        <button type="submit">Register</button>
       </form>
     </>
   )
