@@ -1,23 +1,33 @@
+import { useNavigate } from "react-router-dom";
 export default function AddForm() {
+  const navigate = useNavigate();
+
   const handleAddGoal = async (e) => {
     e.preventDefault();
     const target = e.currentTarget;
     const formData = new FormData(target);
     const newGoal = Object.fromEntries(formData.entries());
     console.log(newGoal);
+    newGoal.startDate = new Date(`${newGoal.startDate}T00:00:00`).toISOString();
+    newGoal.deadline = new Date(`${newGoal.deadline}T00:00:00`).toISOString();
+    newGoal.target = Number(newGoal.target);
     const res = await fetch("http://localhost:5088/goals", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
       credentials: "include",
+      body: JSON.stringify(newGoal),
     });
-    try {
-      const content = await res.json();
-      console.log(`Request returned message: ${content}`);
-    } catch (e) {
-      if (e == TypeError) {
-        console.log("Response could not be read or no response returned.");
+    if (res.ok) {
+      console.log("Goal created successfully.");
+      navigate("/goals");
+    } else {
+      try {
+        const content = await res.json();
+        console.log(`Request returned message: `, content);
+      } catch (e) {
+        console.log("Response could not be read or no response returned: ", e);
         console.log(`Response status: ${res.status}`);
       }
     }
@@ -27,8 +37,12 @@ export default function AddForm() {
       <h1>Edit Goal</h1>
       <form onSubmit={handleAddGoal}>
         <div>
-          <label htmlFor="title">Title</label>
-          <input type="text" name="title" id="title" />
+          <label htmlFor="name">Title</label>
+          <input type="text" name="name" id="name" />
+        </div>
+        <div>
+          <label htmlFor="code">Goal ID</label>
+          <input type="text" name="code" id="code" />
         </div>
         <div>
           <label htmlFor="startDate">Start Date</label>

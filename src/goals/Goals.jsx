@@ -5,7 +5,10 @@ export default function Goals() {
 
   useEffect(() => {
     const fetchGoals = async () => {
-      const res = await fetch("http://localhost:5088/goals", { method: "GET", credentials: "include" });
+      const res = await fetch("http://localhost:5088/goals", {
+        method: "GET",
+        credentials: "include",
+      });
       if (res.ok) {
         const goals = await res.json();
         setGoals(goals);
@@ -18,51 +21,44 @@ export default function Goals() {
     fetchGoals();
   }, []);
 
+  function formatDate(dateStr) {
+    const date = new Date(dateStr);
+    return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+  }
+
   return (
     goals && (
       <>
-        <div class="row">
-          <h1 class="col">Goals:</h1>
-          <a href="/goals/add" class="col-2 btn btn-success align-self-end">
+        <div className="row">
+          <h1 className="col">Goals:</h1>
+          <a href="/goals/add" className="col-2 btn btn-success align-self-end">
             Create New
           </a>
         </div>
         {goals.length === 0 ? (
           <h3>No Goals Found</h3>
         ) : (
-          <div class="row">
+          <div className="row">
             {goals.map((g) => (
-              <div class="col card bg-dark text-light w-50 m-1">
-                <div class="card-body">
-                  <h5 class="card-title">{g.title}</h5>
-                  <p class="card-text bg-info">
-                    <ul class="list-group bg-info">
-                      <li class="list-group-item bg-info">
-                        Start Date:{" "}
-                        {g.startDate.getUTCMonth() +
-                          1 +
-                          "-" +
-                          g.startDate.getUTCDate() +
-                          "-" +
-                          g.startDate.getUTCFullYear()}
+              <div key={g.id} className="col card bg-dark text-light w-50 m-1">
+                <div className="card-body">
+                  <h5 className="card-title">{g.name}</h5>
+                  <div className="card-text bg-info">
+                    <ul className="list-group bg-info">
+                      <li className="list-group-item bg-info">
+                        Start Date: {formatDate(g.startDate)}
                       </li>
-                      <li class="list-group-item bg-info">
-                        End Date:{" "}
-                        {g.deadline.getUTCMonth() +
-                          1 +
-                          "-" +
-                          g.deadline.getUTCDate() +
-                          "-" +
-                          g.deadline.getUTCFullYear()}
+                      <li className="list-group-item bg-info">
+                        End Date: {formatDate(g.deadline)}
                       </li>
-                      <li class="list-group-item bg-info">
+                      <li className="list-group-item bg-info">
                         Target Word Count: {g.target.toLocaleString()}
                       </li>
                     </ul>
-                    <a href={`/goals/${g.id}`} class="card-link">
+                    <a href={`/goals/${g.id}`} className="card-link">
                       View Details
                     </a>
-                  </p>
+                  </div>
                 </div>
               </div>
             ))}

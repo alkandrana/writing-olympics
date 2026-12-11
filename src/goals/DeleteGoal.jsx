@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 
 export default function DeleteGoal() {
   const { goalId } = useParams();
   const [goal, setGoal] = useState(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchGoal = async () => {
-      const res = await fetch(`https://localhost:5088/goals/${goalId}`, {
+      const res = await fetch(`http://localhost:5088/goals/${goalId}`, {
         credentials: "include",
       });
       try {
@@ -17,20 +18,24 @@ export default function DeleteGoal() {
           console.log(content);
         }
       } catch (e) {
-        console.log(`Error: ${e} - unable to read response content or response doesn't exist.`);
+        console.log(
+          `Error: ${e} - unable to read response content or response doesn't exist.`,
+        );
         console.log(`Request status: ${res.status}`);
       }
     };
     fetchGoal();
   }, []);
 
-  const handleDelete = async () => {
+  const handleDelete = async (e) => {
+    e.preventDefault();
     const res = await fetch(`http://localhost:5088/goals/${goalId}`, {
       method: "DELETE",
       credentials: "include",
     });
     if (res.ok) {
       console.log(`${res.status}: Goal deleted successfully.`);
+      navigate("/goals");
     } else {
       console.log("An error occurred: ", res.status);
       try {
@@ -45,12 +50,15 @@ export default function DeleteGoal() {
   return (
     goal && (
       <>
-        <h1>Confirm Delete Goal {goal.title}</h1>
-        <h2>Are you sure you want to delete {goal.title}?</h2>
+        <h1 className="text-danger">Confirm Delete Goal {goal.code}</h1>
+        <h2 className="text-danger">
+          Are you sure you want to delete {goal.name}?
+        </h2>
         <ul>
-          <li>Title: {goal.title}</li>
-          <li>Start Date: {goal.start}</li>
-          <li>End Date: {goal.stop}</li>
+          <li>Title: {goal.name}</li>
+          <li>ID: {goal.code}</li>
+          <li>Start Date: {goal.startDate}</li>
+          <li>End Date: {goal.deadline}</li>
           <li>Target: {goal.target}</li>
         </ul>
         <form onSubmit={handleDelete}>
