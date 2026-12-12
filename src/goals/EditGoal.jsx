@@ -32,10 +32,10 @@ export default function EditGoal() {
     const target = e.currentTarget;
     const formData = new FormData(target);
     const goal = Object.fromEntries(formData.entries());
-    goal.startDate = new Date(goal.startDate).toISOString();
-    goal.deadline = new Date(goal.deadline).toISOString();
+    // goal.startDate = new Date(goal.startDate).toISOString();
+    // goal.deadline = new Date(goal.deadline).toISOString();
     goal.target = Number(goal.target);
-    console.log(goal);
+    console.log("Ready to post: ", goal);
     const body = [];
     for (let key in goal) {
       body.push({
@@ -83,6 +83,16 @@ export default function EditGoal() {
               name="name"
               id="title"
               defaultValue={goal.name}
+            />
+            <br />
+          </div>
+          <div>
+            <label htmlFor="id">ID</label>
+            <input
+              type="text"
+              name="code"
+              id="id"
+              defaultValue={goal.code}
             />
             <br />
           </div>

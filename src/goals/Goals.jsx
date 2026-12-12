@@ -1,7 +1,10 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function Goals() {
   const [goals, setGoals] = useState([]);
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchGoals = async () => {
@@ -13,7 +16,10 @@ export default function Goals() {
         const goals = await res.json();
         setGoals(goals);
         console.log(goals);
-      } else {
+      } else if(res.status == 401){
+        setError("Login expired. Redirecting...");
+        navigate("/account/login");
+      }else {
         console.log(`An error occurred: ${res.status}`);
       }
     };
@@ -21,14 +27,10 @@ export default function Goals() {
     fetchGoals();
   }, []);
 
-  function formatDate(dateStr) {
-    const date = new Date(dateStr);
-    return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
-  }
-
   return (
     goals && (
       <>
+        {error && (<div className="text-danger">{error}</div>)}
         <div className="row">
           <h1 className="col">Goals:</h1>
           <a href="/goals/add" className="col-2 btn btn-success align-self-end">
@@ -46,10 +48,10 @@ export default function Goals() {
                   <div className="card-text bg-info">
                     <ul className="list-group bg-info">
                       <li className="list-group-item bg-info">
-                        Start Date: {formatDate(g.startDate)}
+                        Start Date: {g.startDate}
                       </li>
                       <li className="list-group-item bg-info">
-                        End Date: {formatDate(g.deadline)}
+                        End Date: {g.deadline}
                       </li>
                       <li className="list-group-item bg-info">
                         Target Word Count: {g.target.toLocaleString()}

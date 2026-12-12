@@ -7,7 +7,6 @@ export default function Login() {
     const target = e.currentTarget;
     const formData = new FormData(target);
     const auth = Object.fromEntries(formData.entries());
-    console.log("Login Form Data: ", auth);
     const options = {
       method: "POST",
       headers: {
@@ -16,7 +15,6 @@ export default function Login() {
       credentials: "include",
       body: JSON.stringify(auth)
     }
-    console.log("Login request built: ", options);
     const res = await fetch("http://localhost:5088/login?useCookies=true", options);
     console.log("Login response: ", res);
     if (res.ok) {
@@ -35,10 +33,14 @@ export default function Login() {
 
   return (
     <form onSubmit={handleLogin}>
-      <label htmlFor="email">Email</label>
-      <input type="email" name="email" />
-      <label htmlFor="password">Password</label>
-      <input type="password" name="password" />
+      <div>
+        <label htmlFor="email">Email</label>
+        <input type="email" name="email" />
+      </div>
+      <div>
+        <label htmlFor="password">Password</label>
+        <input type="password" name="password" />
+      </div>
       <button type="submit">Log In</button>
     </form>
   )

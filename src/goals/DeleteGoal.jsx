@@ -60,6 +60,7 @@ export default function DeleteGoal() {
           <li>Start Date: {goal.startDate}</li>
           <li>End Date: {goal.deadline}</li>
           <li>Target: {goal.target}</li>
+          <li>Sessions: {goal.sessions.length}</li>
         </ul>
         <form onSubmit={handleDelete}>
           <button type="submit">Delete</button>

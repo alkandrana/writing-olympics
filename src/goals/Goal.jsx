@@ -5,6 +5,8 @@ export default function Goal() {
   const { goalId } = useParams();
   const [goal, setGoal] = useState(null);
 
+  const mllsInMinute = 60000;
+
   console.log(goalId);
   useEffect(() => {
     const fetchGoal = async () => {
@@ -27,62 +29,97 @@ export default function Goal() {
     fetchGoal();
   }, []);
 
-  function formatDate(dateStr) {
-    const date = new Date(dateStr);
-    return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+  function formatTime(timeStr){
+    if (timeStr){
+      const date = new Date(timeStr);
+      return date.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+    }
+    return null;
+    
+  }
+
+  function getDuration(session){
+    if (!session.startTime || !session.stopTime){
+      return 0;
+    }
+    const stop = new Date(session.stopTime);
+    const start = new Date(session.startTime);
+    const milliseconds = stop - start;
+    return milliseconds > 0 ? milliseconds / mllsInMinute : 0;
+  }
+
+  function getWordsWritten(sessions){
+    return sessions.reduce((total, ses) => {
+      return total += ses.words;
+    }, 0);
   }
 
   return (
     goal && (
       <>
-        <h1>{goal.name}</h1>
-        <ul className="row list-unstyled bg-info">
-          <li className="col">Start Date: {formatDate(goal.startDate)}</li>
-          <li className="col">End Date: {formatDate(goal.deadline)}</li>
-          <li className="col">Target: {goal.target.toLocaleString()}</li>
-          <li className="col">
-            Written:{" "}
-            {goal.sessions.reduce((total, ses) => {
-              total += ses.words;
-            }, 0)}
-          </li>
-          <li className="col">
-            <a href={`/goals/delete/${goal.id}`} className="link-danger">
-              Delete
-            </a>
-          </li>
-          <li className="col">
-            <a href={`/goals/edit/${goal.id} `} className="link-primary">
-              Edit
-            </a>
-          </li>
-        </ul>
+        <h1 className="bg-dark p-2">Goal {goal.code} Details</h1>
+        <div className="card mx-auto w-25 p-3 bg-dark text-light">
+          <h5 className="card-title">{goal.name}</h5>
+          <ul className="card-body list-unstyled">
+            <li className="">Start Date: {goal.startDate}</li>
+            <li className="">End Date: {goal.deadline}</li>
+            <li className="">Target: {goal.target.toLocaleString()}</li>
+            <li className="">
+              Written:{" "}
+              {getWordsWritten(goal.sessions).toLocaleString()}
+            </li>
+            <li className="">
+              Status: {new Date(Date.now()) < goal.deadline && new Date(Date.now()) > goal.startDate ? "In Progress" : "Completed"}
+            </li>
+            <li className="">
+              Progress: {Math.round(getWordsWritten(goal.sessions) / goal.target * 100)}%
+            </li>
+            <li className=""> Actions: {" "}
+              <a href={`/goals/delete/${goal.id}`} className="link-danger">
+                Delete
+              </a>
+              {" "}
+              <a href={`/goals/edit/${goal.id} `} className="link-primary">
+                Edit
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <h3 className="bg-dark p-2">Sessions</h3>
+        
         <a href="/sessions/add" className="btn btn-success m-1 text-end">
           Add a Session
         </a>
         <table className="table table-dark table-bordered table-striped">
           <thead>
             <tr>
+              <th>ID</th>
               <th>Date</th>
               <th>Start Time</th>
               <th>Stop Time</th>
               <th>Words Written</th>
-              <th>Scene ID</th>
-              <th></th>
+              <th>Duration</th>
+              <th>Words Per Minute</th>
+              <th>Scene</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody>
             {goal.sessions.map((ses) => (
-              <tr>
-                <td>{ses.start.toLocaleDateString()}</td>
+              <tr key={ses.id}>
+                <td>{ses.code}</td>
+                <td>{ses.date}</td>
                 <td>
-                  {ses.start.toLocaleTimeString("en-us", { hour12: false })}
+                  {formatTime(ses.startTime)}
                 </td>
                 <td>
-                  {ses.stop.toLocaleTimeString("en-us", { hour12: false })}
+                  {formatTime(ses.stopTime)}
                 </td>
                 <td>{ses.words.toLocaleString()}</td>
-                <td>{ses.sceneId}</td>
+                <td>{Math.round(getDuration(ses))}</td>
+                <td>{getDuration(ses) > 0 ? Math.round(ses.words / getDuration(ses)) : 0}</td>
+                <td>{ses.scene.code}</td>
                 <td>
                   <a href={`/sessions/edit/${ses.id}`}>Edit</a> |
                   <a
