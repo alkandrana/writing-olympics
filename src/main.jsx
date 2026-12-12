@@ -13,12 +13,14 @@ import DeleteSession from "./sessions/DeleteSession.jsx";
 import EditSession from "./sessions/EditSession.jsx";
 import Register from "./account/Register.jsx";
 import Login from "./account/Login.jsx";
+import Profile from "./account/Profile.jsx";
 
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>
     <Routes>
       <Route path="/" element={<App />}>
         <Route path="account">
+          <Route path="profile" element={<Profile/>}/>
           <Route path="register" element={<Register />} />
           <Route path="login" element={<Login />} />
         </Route>

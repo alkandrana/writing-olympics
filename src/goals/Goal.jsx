@@ -73,6 +73,9 @@ export default function Goal() {
             </li>
             <li className="">
               Progress: {Math.round(getWordsWritten(goal.sessions) / goal.target * 100)}%
+              <div className="progress">
+                <div className="progress-bar" role="progressbar" style={{width: Math.round(getWordsWritten(goal.sessions) / goal.target * 100) + "%"}} aria-valuenow={Math.round(getWordsWritten(goal.sessions) / goal.target * 100)} aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
             </li>
             <li className=""> Actions: {" "}
               <a href={`/goals/delete/${goal.id}`} className="link-danger">
