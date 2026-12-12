@@ -8,8 +8,8 @@ export default function AddForm() {
     const formData = new FormData(target);
     const newGoal = Object.fromEntries(formData.entries());
     console.log(newGoal);
-    newGoal.startDate = new Date(`${newGoal.startDate}T00:00:00`).toISOString();
-    newGoal.deadline = new Date(`${newGoal.deadline}T00:00:00`).toISOString();
+    // newGoal.startDate = new Date(`${newGoal.startDate}T00:00:00`).toISOString();
+    // newGoal.deadline = new Date(`${newGoal.deadline}T00:00:00`).toISOString();
     newGoal.target = Number(newGoal.target);
     const res = await fetch("http://localhost:5088/goals", {
       method: "POST",

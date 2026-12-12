@@ -9,6 +9,7 @@ export default function App() {
 
   useEffect(() => {
     const checkIsLoggedIn = async () => {
+      console.log(url);
       const res = await fetch(`${url}/manage/info`, { credentials: "include" });
       console.log(res);
       return res.status != 401;
@@ -21,8 +22,8 @@ export default function App() {
     e.preventDefault();
     const endpoint = `${url}/logout`;
     console.log(endpoint);
-    const res = await fetch(endpoint, {method: "POST", credentials: "include"});
-    if (res.ok){
+    const res = await fetch(endpoint, { method: "POST", credentials: "include" });
+    if (res.ok) {
       console.log("Logged out.");
       navigate("/");
     } else {
@@ -30,12 +31,12 @@ export default function App() {
       try {
         const content = await res.json();
         console.log("Message: ", content);
-      } catch(e){
+      } catch (e) {
         console.log("Response could not be parsed or no response given: ", e);
       }
     }
   }
-  
+
 
   return (
     <div className="text-light">
@@ -60,14 +61,14 @@ export default function App() {
                 <form onSubmit={handleLogout}>
                   <button className="btn btn-link" type="submit">Logout</button>
                 </form>) : (
-                  <a href="/account/login" className="nav-link">
-                    Login
-                  </a>
-                )}
-              
+                <a href="/account/login" className="nav-link">
+                  Login
+                </a>
+              )}
+
             </li>
             <li className="nav-item">
-              
+
             </li>
           </ul>
         </div>
