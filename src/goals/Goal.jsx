@@ -103,8 +103,9 @@ export default function Goal() {
               <th>Stop Time</th>
               <th>Words Written</th>
               <th>Duration</th>
-              <th>Words Per Minute</th>
+              <th>WPM</th>
               <th>Scene</th>
+              <th>Type</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -123,6 +124,7 @@ export default function Goal() {
                 <td>{Math.round(getDuration(ses))}</td>
                 <td>{getDuration(ses) > 0 ? Math.round(ses.words / getDuration(ses)) : 0}</td>
                 <td>{ses.scene.code}</td>
+                <td>{ses.type}</td>
                 <td>
                   <a href={`/sessions/edit/${ses.id}`}>Edit</a> |
                   <a
