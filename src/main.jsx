@@ -3,7 +3,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "./app.css";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import App from "./App.jsx";
-import AddForm from "./goals/AddForm.jsx";
+import AddGoal from "./goals/AddGoal.jsx";
 import DeleteGoal from "./goals/DeleteGoal.jsx";
 import Goal from "./goals/Goal.jsx";
 import Goals from "./goals/Goals.jsx";
@@ -20,19 +20,19 @@ createRoot(document.getElementById("root")).render(
     <Routes>
       <Route path="/" element={<App />}>
         <Route path="account">
-          <Route path="profile" element={<Profile/>}/>
+          <Route path="profile" element={<Profile />} />
           <Route path="register" element={<Register />} />
           <Route path="login" element={<Login />} />
         </Route>
         <Route path="goals">
           <Route index element={<Goals />} />
           <Route path=":goalId" element={<Goal />} />
-          <Route path="add" element={<AddForm />} />
+          <Route path="add" element={<AddGoal />} />
           <Route path="edit/:goalId" element={<EditGoal />} />
           <Route path="delete/:goalId" element={<DeleteGoal />} />
         </Route>
         <Route path="sessions">
-          <Route path="add" element={<AddSession />} />
+          <Route path="add/:goalId" element={<AddSession />} />
           <Route path="edit/:sessionId" element={<EditSession />} />
           <Route path="delete/:sessionId" element={<DeleteSession />} />
         </Route>

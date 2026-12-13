@@ -9,9 +9,8 @@ export default function App() {
 
   useEffect(() => {
     const checkIsLoggedIn = async () => {
-      console.log(url);
       const res = await fetch(`${url}/manage/info`, { credentials: "include" });
-      console.log(res);
+      console.log("Login status: ", res.status != 401);
       return res.status != 401;
     }
 
@@ -39,7 +38,7 @@ export default function App() {
 
 
   return (
-    <div className="text-light">
+    <div className="text-light min-vh-100">
       <nav className="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
         <div className="container">
           <span className="navbar-brand mb-0 h1">Writing Olympics</span>

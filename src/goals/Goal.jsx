@@ -17,7 +17,7 @@ export default function Goal() {
         const content = await res.json();
         if (res.ok) {
           setGoal(content);
-          console.log(content);
+          console.log("Successfully fetched goal: ", content);
         }
       } catch (e) {
         console.log(
@@ -29,17 +29,17 @@ export default function Goal() {
     fetchGoal();
   }, []);
 
-  function formatTime(timeStr){
-    if (timeStr){
+  function formatTime(timeStr) {
+    if (timeStr) {
       const date = new Date(timeStr);
-      return date.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+      return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     }
     return null;
-    
+
   }
 
-  function getDuration(session){
-    if (!session.startTime || !session.stopTime){
+  function getDuration(session) {
+    if (!session.startTime || !session.stopTime) {
       return 0;
     }
     const stop = new Date(session.stopTime);
@@ -48,7 +48,7 @@ export default function Goal() {
     return milliseconds > 0 ? milliseconds / mllsInMinute : 0;
   }
 
-  function getWordsWritten(sessions){
+  function getWordsWritten(sessions) {
     return sessions.reduce((total, ses) => {
       return total += ses.words;
     }, 0);
@@ -61,23 +61,23 @@ export default function Goal() {
         <div className="card mx-auto w-25 p-3 bg-dark text-light">
           <h5 className="card-title">{goal.name}</h5>
           <ul className="card-body list-unstyled">
-            <li className="">Start Date: {goal.startDate}</li>
-            <li className="">End Date: {goal.deadline}</li>
-            <li className="">Target: {goal.target.toLocaleString()}</li>
-            <li className="">
+            <li className="p-1">Start Date: {goal.startDate}</li>
+            <li className="p-1">End Date: {goal.deadline}</li>
+            <li className="p-1">Target: {goal.target.toLocaleString()}</li>
+            <li className="p-1">
               Written:{" "}
               {getWordsWritten(goal.sessions).toLocaleString()}
             </li>
-            <li className="">
-              Status: {new Date(Date.now()) < goal.deadline && new Date(Date.now()) > goal.startDate ? "In Progress" : "Completed"}
+            <li className="p-1">
+              Status: {new Date(Date.now()) < new Date(goal.deadline) && new Date(Date.now()) > new Date(goal.startDate) ? "In Progress" : "Completed"}
             </li>
-            <li className="">
+            <li className="p-1">
               Progress: {Math.round(getWordsWritten(goal.sessions) / goal.target * 100)}%
               <div className="progress">
-                <div className="progress-bar" role="progressbar" style={{width: Math.round(getWordsWritten(goal.sessions) / goal.target * 100) + "%"}} aria-valuenow={Math.round(getWordsWritten(goal.sessions) / goal.target * 100)} aria-valuemin="0" aria-valuemax="100"></div>
+                <div className="progress-bar" role="progressbar" style={{ width: Math.round(getWordsWritten(goal.sessions) / goal.target * 100) + "%" }} aria-valuenow={Math.round(getWordsWritten(goal.sessions) / goal.target * 100)} aria-valuemin="0" aria-valuemax="100"></div>
               </div>
             </li>
-            <li className=""> Actions: {" "}
+            <li className="p-1"> Actions: {" "}
               <a href={`/goals/delete/${goal.id}`} className="link-danger">
                 Delete
               </a>
@@ -90,8 +90,8 @@ export default function Goal() {
         </div>
 
         <h3 className="bg-dark p-2">Sessions</h3>
-        
-        <a href="/sessions/add" className="btn btn-success m-1 text-end">
+
+        <a href={`/sessions/add/${goal.id}`} className="btn btn-success m-1 text-end">
           Add a Session
         </a>
         <table className="table table-dark table-bordered table-striped">

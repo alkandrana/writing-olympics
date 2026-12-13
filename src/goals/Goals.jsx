@@ -15,11 +15,11 @@ export default function Goals() {
       if (res.ok) {
         const goals = await res.json();
         setGoals(goals);
-        console.log(goals);
-      } else if(res.status == 401){
+        console.log("Successfully fetched all goals: ", goals);
+      } else if (res.status == 401) {
         setError("Login expired. Redirecting...");
         navigate("/account/login");
-      }else {
+      } else {
         console.log(`An error occurred: ${res.status}`);
       }
     };

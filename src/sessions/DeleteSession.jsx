@@ -7,7 +7,7 @@ export default function DeleteSession() {
 
   useEffect(() => {
     const fetchSession = async () => {
-      const res = await fetch(`https://localhost:5088/sessions/${sessionId}`, {
+      const res = await fetch(`http://localhost:5088/sessions/${sessionId}`, {
         credentials: "include",
       });
       try {
@@ -48,10 +48,10 @@ export default function DeleteSession() {
       <h1>Confirm Delete Session {session.code}</h1>
       <h2 class="text-danger">Are you sure you want to delete this session?</h2>
       <ul class="list-group w-50">
-        <li class="list-group-item">Scene: {session.sceneId}</li>
-        <li class="list-group-item">Start Time: {session.startTime.toLocaleString()}</li>
-        <li class="list-group-item">End Time: {session.stopTime.toLocaleString()}</li>
-        <li class="list-group-item">Words: {session.words}</li>
+        <li class="list-group-item">Scene: {session.scene.code}</li>
+        <li class="list-group-item">Start Time: {session.startTime ? new Date(session.startTime).toLocaleString() : ""}</li>
+        <li class="list-group-item">End Time: {session.stopTime ? new Date(session.stopTime).toLocaleString() : ""}</li>
+        <li class="list-group-item">Words: {session.words.toLocaleString()}</li>
       </ul>
       <div class="row">
         <form onSubmit={handleDeleteSession} class="col-2">
