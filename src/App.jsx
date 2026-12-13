@@ -10,18 +10,21 @@ export default function App() {
   useEffect(() => {
     const checkIsLoggedIn = async () => {
       const res = await fetch(`${url}/manage/info`, { credentials: "include" });
-      console.log("Login status: ", res.status != 401);
+      console.log("Login status: ", res);
       return res.status != 401;
-    }
+    };
 
-    checkIsLoggedIn().then(result => setIsLoggedIn(result));
+    checkIsLoggedIn().then((result) => setIsLoggedIn(result));
   }, []);
 
   const handleLogout = async (e) => {
     e.preventDefault();
     const endpoint = `${url}/logout`;
     console.log(endpoint);
-    const res = await fetch(endpoint, { method: "POST", credentials: "include" });
+    const res = await fetch(endpoint, {
+      method: "POST",
+      credentials: "include",
+    });
     if (res.ok) {
       console.log("Logged out.");
       navigate("/");
@@ -34,8 +37,7 @@ export default function App() {
         console.log("Response could not be parsed or no response given: ", e);
       }
     }
-  }
-
+  };
 
   return (
     <div className="text-light min-vh-100">
@@ -58,21 +60,21 @@ export default function App() {
             <li className="nav-item">
               {isLoggedIn ? (
                 <form onSubmit={handleLogout}>
-                  <button className="btn btn-link" type="submit">Logout</button>
-                </form>) : (
+                  <button className="btn btn-link" type="submit">
+                    Logout
+                  </button>
+                </form>
+              ) : (
                 <a href="/account/login" className="nav-link">
                   Login
                 </a>
               )}
-
             </li>
-            <li className="nav-item">
-
-            </li>
+            <li className="nav-item"></li>
           </ul>
         </div>
       </nav>
-      <div>
+      <div className="mx-auto w-75">
         <Outlet />
       </div>
     </div>

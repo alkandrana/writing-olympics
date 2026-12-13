@@ -1,0 +1,88 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import SessionList from "./SessionList";
+
+export default function Sessions() {
+  const [sessions, setSessions] = useState([]);
+  const navigate = useNavigate();
+  const url = import.meta.env.VITE_API_URL;
+
+  useEffect(() => {
+    const fetchSessions = async () => {
+      const res = await fetch(`${url}/sessions`, { credentials: "include" });
+      if (res.ok) {
+        const content = await res.json();
+        content.sort((a, b) => b.date.localeCompare(a.date));
+        setSessions(content);
+        console.log("Successfully fetched all sessions: ", content);
+      } else if (res.status == 401) {
+        console.log("Authentication expired. Redirecting to login...");
+        navigate("/account/login");
+      } else {
+        console.log("An error occurred while fetching sessions: ", res.status);
+        try {
+          const content = await res.json();
+          console.log("Error message: ", content);
+        } catch (e) {
+          console.log(
+            "Response could not be parsed or no response returned: ",
+            e,
+          );
+        }
+      }
+    };
+    fetchSessions();
+  }, []);
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    const target = e.currentTarget;
+    const formData = new FormData(target);
+    const searchKeys = Object.fromEntries(formData.entries());
+    let filteredSessions = sessions;
+    if (searchKeys.type) {
+      const terms = searchKeys.type.split();
+      filteredSessions = filteredSessions.filter(
+        (s) => s.type.toLowerCase() === searchKeys.type.toLowerCase(),
+      );
+    }
+    if (searchKeys.project) {
+      filteredSessions = filteredSessions.filter((s) =>
+        s.scene.project.code
+          .toLowerCase()
+          .includes(searchKeys.project.toLowerCase()),
+      );
+    }
+    if (searchKeys.date) {
+      const date = new Date(searchKeys.date);
+      if (Number.isNaN(date.getTime())) {
+        console.log(
+          "Invalid date format. Make sure date matches all or part of an ISO date string: YYYY-MM-DD",
+        );
+        console.log("Message: ", e);
+        return;
+      }
+      filteredSessions = filteredSessions.filter((s) =>
+        s.date.includes(searchKeys.date),
+      );
+    }
+    setSessions(filteredSessions);
+  };
+
+  return sessions.length > 0 ? (
+    <>
+      <form onSubmit={handleSearch}>
+        <label htmlFor="date">Date: </label>
+        <input type="text" name="date" id="date" />
+        <label htmlFor="type">Type: </label>
+        <input type="text" name="type" id="type" />
+        <label htmlFor="project">Project Code: </label>
+        <input type="text" name="project" id="project" />
+        <button type="submit">Search</button>
+      </form>
+      <SessionList sessions={sessions} />
+    </>
+  ) : (
+    <SessionList />
+  );
+}
