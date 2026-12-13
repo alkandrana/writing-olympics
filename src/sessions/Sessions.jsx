@@ -40,19 +40,27 @@ export default function Sessions() {
     const formData = new FormData(target);
     const searchKeys = Object.fromEntries(formData.entries());
     let filteredSessions = sessions;
+    console.log("Search terms: ", searchKeys);
     if (searchKeys.type) {
-      const terms = searchKeys.type.split();
-      filteredSessions = filteredSessions.filter(
-        (s) => s.type.toLowerCase() === searchKeys.type.toLowerCase(),
-      );
+      const terms = searchKeys.type.split(" ");
+      console.log("Extracting search terms: ", terms);
+      filteredSessions = filteredSessions.filter((s) => {
+        let result = false;
+        for (let t of terms) {
+          if (s.type.toLowerCase() == t.toLowerCase()) {
+            result = true;
+          }
+        }
+        return result;
+      });
     }
-    if (searchKeys.project) {
-      filteredSessions = filteredSessions.filter((s) =>
-        s.scene.project.code
-          .toLowerCase()
-          .includes(searchKeys.project.toLowerCase()),
-      );
-    }
+    // if (searchKeys.project) {
+    //   filteredSessions = filteredSessions.filter((s) =>
+    //     s.scene.project.code
+    //       .toLowerCase()
+    //       .includes(searchKeys.project.toLowerCase()),
+    //   );
+    // }
     if (searchKeys.date) {
       const date = new Date(searchKeys.date);
       if (Number.isNaN(date.getTime())) {
@@ -76,8 +84,8 @@ export default function Sessions() {
         <input type="text" name="date" id="date" />
         <label htmlFor="type">Type: </label>
         <input type="text" name="type" id="type" />
-        <label htmlFor="project">Project Code: </label>
-        <input type="text" name="project" id="project" />
+        {/* <label htmlFor="project">Project Code: </label>
+        <input type="text" name="project" id="project" /> */}
         <button type="submit">Search</button>
       </form>
       <SessionList sessions={sessions} />

@@ -9,6 +9,7 @@ import Goal from "./goals/Goal.jsx";
 import Goals from "./goals/Goals.jsx";
 import EditGoal from "./goals/EditGoal.jsx";
 import Sessions from "./sessions/Sessions.jsx";
+import Session from "./sessions/Session.jsx";
 import AddSession from "./sessions/AddSession.jsx";
 import DeleteSession from "./sessions/DeleteSession.jsx";
 import EditSession from "./sessions/EditSession.jsx";
@@ -33,6 +34,7 @@ createRoot(document.getElementById("root")).render(
           <Route path="delete/:goalId" element={<DeleteGoal />} />
         </Route>
         <Route path="sessions">
+          <Route path=":sessionId" element={<Session />} />
           <Route path="add/:goalId" element={<Sessions />} />
           <Route path="edit/:sessionId" element={<EditSession />} />
           <Route path="delete/:sessionId" element={<DeleteSession />} />

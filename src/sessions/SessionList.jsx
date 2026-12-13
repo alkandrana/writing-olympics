@@ -58,7 +58,8 @@ export default function SessionList({ sessions }) {
                 {/* <td>{ses.scene.code}</td> */}
                 <td>{ses.type}</td>
                 <td>
-                  <a href={`/sessions/edit/${ses.id}`}>Edit</a> |
+                  <a href={`/sessions/${ses.id}`}>View</a>&nbsp;|&nbsp;
+                  <a href={`/sessions/edit/${ses.id}`}>Edit</a>&nbsp;|&nbsp;
                   <a
                     href={`/sessions/delete/${ses.id}`}
                     className="link-danger"
