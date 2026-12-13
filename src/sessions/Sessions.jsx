@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import SessionList from "./SessionList";
 
 export default function Sessions() {
+  const {goalId} = useParams();
   const [sessions, setSessions] = useState([]);
   const navigate = useNavigate();
   const url = import.meta.env.VITE_API_URL;
@@ -11,11 +12,12 @@ export default function Sessions() {
     const fetchSessions = async () => {
       const res = await fetch(`${url}/sessions`, { credentials: "include" });
       if (res.ok) {
-        const content = await res.json();
+        let content = await res.json();
+        content = content.filter(ses => !ses.goalId)
         content.sort((a, b) => b.date.localeCompare(a.date));
         setSessions(content);
         console.log("Successfully fetched all sessions: ", content);
-      } else if (res.status == 401) {
+      } else if (res.status === 401) {
         console.log("Authentication expired. Redirecting to login...");
         navigate("/account/login");
       } else {
@@ -47,7 +49,7 @@ export default function Sessions() {
       filteredSessions = filteredSessions.filter((s) => {
         let result = false;
         for (let t of terms) {
-          if (s.type.toLowerCase() == t.toLowerCase()) {
+          if (s.type.toLowerCase() === t.toLowerCase()) {
             result = true;
           }
         }
@@ -88,7 +90,7 @@ export default function Sessions() {
         <input type="text" name="project" id="project" /> */}
         <button type="submit">Search</button>
       </form>
-      <SessionList sessions={sessions} />
+      <SessionList sessions={sessions} goalId={goalId} />
     </>
   ) : (
     <SessionList />

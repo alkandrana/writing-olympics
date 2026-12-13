@@ -1,5 +1,6 @@
-export default function SessionList({ sessions }) {
+export default function SessionList({ sessions, goalId = null }) {
   const mllsInMinute = 60000;
+  const url = import.meta.env.VITE_API_URL;
 
   function formatTime(timeStr) {
     if (timeStr) {
@@ -20,6 +21,40 @@ export default function SessionList({ sessions }) {
     const start = new Date(session.startTime);
     const milliseconds = stop - start;
     return milliseconds > 0 ? milliseconds / mllsInMinute : 0;
+  }
+
+  async function handleUpdateGoal(sessionId, goalId) {
+    const options = {
+      method: "PATCH",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify([{
+        path: "/goalId",
+        op: "replace",
+        value: goalId
+      }])
+    };
+    const res = await fetch(`${url}/sessions/${sessionId}`, options);
+    if (res.ok) {
+      console.log(`Session added to goal ${goalId}`);
+    } else {
+      try {
+        const content = await res.json();
+
+        console.log("Operation failed: ", res.status, content);
+
+      } catch (error) {
+        if (200 <= res.status <= 300) {
+          console.log(`Request succeeded (${res.status})`);
+        } else {
+          console.log(`Request failed without error message (${res.status})`);
+        }
+        console.log("Error: response could not be parsed or no response given.");
+        console.log("Error message: ", error);
+      }
+    }
   }
 
   return (
@@ -60,12 +95,16 @@ export default function SessionList({ sessions }) {
                 <td>
                   <a href={`/sessions/${ses.id}`}>View</a>&nbsp;|&nbsp;
                   <a href={`/sessions/edit/${ses.id}`}>Edit</a>&nbsp;|&nbsp;
-                  <a
-                    href={`/sessions/delete/${ses.id}`}
-                    className="link-danger"
+                  {ses.goalId ? (<a
+                      href={`/sessions/delete/${ses.id}`}
+                      className="link-danger"
                   >
-                    Delete
-                  </a>
+                    Remove
+                  </a>) : (
+                      <button className="btn btn-link" onClick={() => handleUpdateGoal(ses.id, goalId)}>Add Session</button>
+                    )}
+
+
                 </td>
               </tr>
             ))}
