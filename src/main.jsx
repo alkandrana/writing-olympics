@@ -3,19 +3,19 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "./app.css";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import App from "./App.jsx";
-import AddGoal from "./goals/AddGoal.jsx";
-import DeleteGoal from "./goals/DeleteGoal.jsx";
-import Goal from "./goals/Goal.jsx";
-import Goals from "./goals/Goals.jsx";
-import EditGoal from "./goals/EditGoal.jsx";
-import Sessions from "./sessions/Sessions.jsx";
-import Session from "./sessions/Session.jsx";
-import AddSession from "./sessions/AddSession.jsx";
-import DeleteSession from "./sessions/DeleteSession.jsx";
-import EditSession from "./sessions/EditSession.jsx";
-import Register from "./account/Register.jsx";
-import Login from "./account/Login.jsx";
-import Profile from "./account/Profile.jsx";
+import AddGoal from "./components/goals/AddGoal.jsx";
+import DeleteGoal from "./components/goals/DeleteGoal.jsx";
+import Goal from "./components/goals/Goal.jsx";
+import Goals from "./components/goals/Goals.jsx";
+import EditGoal from "./components/goals/EditGoal.jsx";
+import Sessions from "./components/sessions/Sessions.jsx";
+import Session from "./components/sessions/Session.jsx";
+import AddSession from "./components/sessions/AddSession.jsx";
+import DeleteSession from "./components/sessions/DeleteSession.jsx";
+import EditSession from "./components/sessions/EditSession.jsx";
+import Register from "./components/account/Register.jsx";
+import Login from "./components/account/Login.jsx";
+import Profile from "./components/account/Profile.jsx";
 
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>

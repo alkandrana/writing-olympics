@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import SessionList from "./SessionList";
+import SessionList from "./SessionList.jsx";
 
 export default function Sessions() {
   const {goalId} = useParams();
