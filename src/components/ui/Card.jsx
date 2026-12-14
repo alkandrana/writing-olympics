@@ -4,7 +4,6 @@ export default function Card({record, title, recordType}) {
 
     return (
         <>
-            <h1 className="bg-dark p-2">{`${recordType[0].toUpperCase() + recordType.slice(1)} ${record.code}`} Details</h1>
             <div className="card mx-auto p-3 bg-dark text-light">
                 <h5 className="card-title">{title}</h5>
                 <ul className="card-body list-unstyled">

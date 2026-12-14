@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 
 export default function DeleteSession() {
   const [session, setSession] = useState(null);
   const { sessionId } = useParams();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchSession = async () => {
@@ -24,13 +25,22 @@ export default function DeleteSession() {
     fetchSession();
   }, [])
 
-  const handleDeleteSession = async (e) => {
+  const handleDeleteSession = async () => {
     const res = await fetch(`http://localhost:5088/sessions/${sessionId}`, {
-      method: "DELETE",
+      method: "PATCH",
       credentials: "include",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify([{
+        path: "/goalId",
+        op: "replace",
+        value: null
+      }])
     });
     if (res.ok) {
-      console.log(`${res.status}: Goal deleted successfully.`);
+      console.log(`${res.status}: Session removed successfully.`);
+      navigate(`/goals/${session.goalId}`);
     } else {
       console.log("An error occurred: ", res.status);
       try {
@@ -44,20 +54,18 @@ export default function DeleteSession() {
 
   return session && (
     <>
-      < title>Delete Session {session.code}</title >
-      <h1>Confirm Delete Session {session.code}</h1>
-      <h2 class="text-danger">Are you sure you want to delete this session?</h2>
-      <ul class="list-group w-50">
-        <li class="list-group-item">Scene: {session.scene.code}</li>
-        <li class="list-group-item">Start Time: {session.startTime ? new Date(session.startTime).toLocaleString() : ""}</li>
-        <li class="list-group-item">End Time: {session.stopTime ? new Date(session.stopTime).toLocaleString() : ""}</li>
-        <li class="list-group-item">Words: {session.words.toLocaleString()}</li>
+      < title>Remove Session {session.code}</title >
+      <h1>Confirm Remove Session {session.code}</h1>
+      <h2 className="text-danger">Are you sure you want to remove this session from the goal?</h2>
+      <ul className="list-group w-50">
+        <li className="list-group-item bg-dark text-white">Scene: {session.scene.code}</li>
+        <li className="list-group-item bg-dark text-white">Start Time: {session.startTime ? new Date(session.startTime).toLocaleString() : ""}</li>
+        <li className="list-group-item bg-dark text-white">End Time: {session.stopTime ? new Date(session.stopTime).toLocaleString() : ""}</li>
+        <li className="list-group-item bg-dark text-white">Words: {session.words.toLocaleString()}</li>
       </ul>
-      <div class="row">
-        <form onSubmit={handleDeleteSession} class="col-2">
-          <button type="submit" class="btn btn-danger">Delete</button>
-        </form>
-        <a href="/goals/" class="col-2 btn btn-warning">Cancel</a>
+      <div className="row">
+        <button type="button" onClick={handleDeleteSession} className="btn btn-danger col-2 m-3">Remove</button>
+        <a href="/goals/" className="col-2 btn btn-warning m-3">Cancel</a>
       </div>
     </>
   )

@@ -55,6 +55,11 @@ export default function Goal() {
   return (
     goal && (
       <>
+        <div className="row bg-dark rounded p-3 w-100 mx-auto mt-5">
+          <h1 className="bg-dark p-2 col">Goal {goal.code} Details</h1>
+          <a href="/goals" className="p-3 col-2">Back to Goals</a>
+        </div>
+        
         <Card title={goal.name} recordType={"goal"} record={displayGoal(goal)} />
         <div className="row bg-dark rounded p-3 w-100 mx-auto mt-5">
           <h3 className="p-2 col">Sessions</h3>

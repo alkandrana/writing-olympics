@@ -41,6 +41,12 @@ export default function Session() {
   return (
     session && (
       <>
+        <div className="row bg-dark rounded p-3 w-100 mx-auto mt-5">
+          <h1 className="bg-dark p-2 col">Session {session.code} Details</h1>
+          <a href={`/goals/${session.goalId}`} className="p-3 col-2">
+            Back to Goal
+          </a>
+        </div>
         <Card record={displaySession(session)} recordType={"session"} title={`${session.date} in ${session.scene.code}`} />
       </>
     )

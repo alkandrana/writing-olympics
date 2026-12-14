@@ -119,15 +119,20 @@ export default function Sessions() {
 
   return sessions.length > 0 ? (
     <>
-      <form onSubmit={handleSearch}>
-        <label htmlFor="date">Date: </label>
-        <input type="text" name="date" id="date" />
-        <label htmlFor="type">Type: </label>
-        <input type="text" name="type" id="type" />
-        {/* <label htmlFor="project">Project Code: </label>
-        <input type="text" name="project" id="project" /> */}
-        <button type="submit">Search</button>
-      </form>
+      <div className="row">  
+        <form className="col" onSubmit={handleSearch}>
+          <label htmlFor="date">Date: </label>
+          <input type="text" name="date" id="date" />
+          <label htmlFor="type">Type: </label>
+          <input type="text" name="type" id="type" />
+          {/* <label htmlFor="project">Project Code: </label>
+          <input type="text" name="project" id="project" /> */}
+          <button type="submit">Search</button>
+        </form>
+        <a className="col-2" href={`/goals/${goalId}`}>
+          Back to Goal
+        </a>
+      </div>
       <SessionList sessions={sessions} goalId={goalId} updateHandler={handleUpdateGoal} />
     </>
   ) : (
