@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import ProgressBar from "./ProgressBar.jsx";
 
 export default function Card({record, title, recordType}) {
@@ -25,12 +26,12 @@ export default function Card({record, title, recordType}) {
                     <li className="p-1">
                         {" "}
                         Actions:{" "}
-                        <a href={`/${recordType}s/delete/${record.id}`} className="link-danger">
+                        <Link to={`/${recordType}s/delete/${record.id}`} className="link-danger">
                             Delete
-                        </a>{" "}
-                        <a href={`/${recordType}s/edit/${record.id} `} className="link-primary">
+                        </Link>{" "}
+                        <Link to={`/${recordType}s/edit/${record.id} `} className="link-primary">
                             Edit
-                        </a>
+                        </Link>
                     </li>
                 </ul>
             </div>

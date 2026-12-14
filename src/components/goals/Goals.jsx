@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 export default function Goals() {
   const [goals, setGoals] = useState([]);
@@ -33,9 +33,9 @@ export default function Goals() {
         {error && (<div className="text-danger">{error}</div>)}
         <div className="row">
           <h1 className="col">Goals:</h1>
-          <a href="/goals/add" className="col-2 btn btn-success align-self-end">
+          <Link to="/goals/add" className="col-2 btn btn-success align-self-end">
             Create New
-          </a>
+          </Link>
         </div>
         {goals.length === 0 ? (
           <h3>No Goals Found</h3>
@@ -57,9 +57,9 @@ export default function Goals() {
                         Target Word Count: {g.target.toLocaleString()}
                       </li>
                     </ul>
-                    <a href={`/goals/${g.id}`} className="card-link">
+                    <Link to={`/goals/${g.id}`} className="card-link">
                       View Details
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>

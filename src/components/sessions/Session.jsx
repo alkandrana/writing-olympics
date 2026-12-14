@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import Card from "../ui/Card.jsx";
 
 export default function Session() {
@@ -43,9 +43,9 @@ export default function Session() {
       <>
         <div className="row bg-dark rounded p-3 w-100 mx-auto mt-5">
           <h1 className="bg-dark p-2 col">Session {session.code} Details</h1>
-          <a href={`/goals/${session.goalId}`} className="p-3 col-2">
+          <Link to={`/goals/${session.goalId}`} className="p-3 col-2">
             Back to Goal
-          </a>
+          </Link>
         </div>
         <Card record={displaySession(session)} recordType={"session"} title={`${session.date} in ${session.scene.code}`} />
       </>

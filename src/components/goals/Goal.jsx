@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import SessionList from "../sessions/SessionList.jsx";
 import Card from "../ui/Card.jsx";
 
@@ -57,19 +57,19 @@ export default function Goal() {
       <>
         <div className="row bg-dark rounded p-3 w-100 mx-auto mt-5">
           <h1 className="bg-dark p-2 col">Goal {goal.code} Details</h1>
-          <a href="/goals" className="p-3 col-2">Back to Goals</a>
+          <Link to="/goals" className="p-3 col-2">Back to Goals</Link>
         </div>
         
         <Card title={goal.name} recordType={"goal"} record={displayGoal(goal)} />
         <div className="row bg-dark rounded p-3 w-100 mx-auto mt-5">
           <h3 className="p-2 col">Sessions</h3>
 
-          <a
-            href={`/sessions/add/${goal.id}`}
+          <Link
+            to={`/sessions/add/${goal.id}`}
             className="btn btn-success w-10 m-1 text-end col-2 text-center"
           >
             Add Sessions
-          </a>
+          </Link>
         </div>
         <SessionList sessions={goal.sessions} />
       </>

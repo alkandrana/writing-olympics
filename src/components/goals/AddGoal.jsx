@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 export default function AddGoal() {
   const navigate = useNavigate();
 
@@ -32,7 +32,7 @@ export default function AddGoal() {
   };
   return (
     <>
-      <h1>Edit Goal</h1>
+      <h1>Create Goal</h1>
       <form onSubmit={handleAddGoal}>
         <div>
           <label htmlFor="name">Title</label>
@@ -58,8 +58,10 @@ export default function AddGoal() {
 
         <div>
           <button type="submit">Save Changes</button>
+          <Link to="/goals">Cancel</Link>
         </div>
       </form>
+      
     </>
   );
 }

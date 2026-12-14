@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 
 export default function DeleteGoal() {
   const { goalId } = useParams();
@@ -65,7 +65,7 @@ export default function DeleteGoal() {
         <form onSubmit={handleDelete}>
           <button type="submit">Delete</button>
         </form>
-        <a href="/goals/">Cancel</a>
+        <Link to={`/goals/${goal.id}`}>Cancel</Link>
       </>
     )
   );

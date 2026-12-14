@@ -2,8 +2,7 @@ import Action from "../ui/Actions.jsx";
 
 export default function SessionList({ sessions, goalId = null, updateHandler = null}) {
   const mllsInMinute = 60000;
-  const url = import.meta.env.VITE_API_URL;
-
+  
   function formatTime(timeStr) {
     if (timeStr) {
       const date = new Date(timeStr);
@@ -41,7 +40,6 @@ export default function SessionList({ sessions, goalId = null, updateHandler = n
             <th>Words Written</th>
             <th>Duration</th>
             <th>WPM</th>
-            {/* <th>Scene</th> */}
             <th>Type</th>
             <th>Actions</th>
           </tr>
@@ -69,23 +67,8 @@ export default function SessionList({ sessions, goalId = null, updateHandler = n
                     ? Math.round(ses.words / getDuration(ses))
                     : 0}
                 </td>
-                {/* <td>{ses.scene.code}</td> */}
                 <td>{ses.type}</td>
-                <td>
-                  {actions}
-                  {/*<a href={`/sessions/${ses.id}`}>View</a>&nbsp;|&nbsp;*/}
-                  {/*<a href={`/sessions/edit/${ses.id}`}>Edit</a>&nbsp;|&nbsp;*/}
-                  {/*{ses.goalId ? (<a*/}
-                  {/*    href={`/sessions/delete/${ses.id}`}*/}
-                  {/*    className="link-danger"*/}
-                  {/*>*/}
-                  {/*  Remove*/}
-                  {/*</a>) : (*/}
-                  {/*    <button className="btn btn-link" onClick={() => handleUpdateGoal(ses.id, goalId)}>Add Session</button>*/}
-                  {/*  )}*/}
-
-
-                </td>
+                <td>{actions}</td>
               </tr>
             )})}
         </tbody>

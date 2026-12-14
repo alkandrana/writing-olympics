@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 
 export default function EditGoal() {
@@ -131,9 +131,9 @@ export default function EditGoal() {
             <button type="submit" className="btn btn-success">
               Save Changes
             </button>
-            <a href={`/goals/${goal.id}`} className="btn btn-warning">
+            <Link to={`/goals/${goal.id}`} className="btn btn-warning">
               Cancel
-            </a>
+            </Link>
           </div>
         </form>
       </>
