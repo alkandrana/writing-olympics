@@ -1,4 +1,6 @@
-export default function SessionList({ sessions, goalId = null }) {
+import Action from "../ui/Actions.jsx";
+
+export default function SessionList({ sessions, goalId = null, updateHandler = null}) {
   const mllsInMinute = 60000;
   const url = import.meta.env.VITE_API_URL;
 
@@ -23,44 +25,13 @@ export default function SessionList({ sessions, goalId = null }) {
     return milliseconds > 0 ? milliseconds / mllsInMinute : 0;
   }
 
-  async function handleUpdateGoal(sessionId, goalId) {
-    const options = {
-      method: "PATCH",
-      credentials: "include",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify([{
-        path: "/goalId",
-        op: "replace",
-        value: goalId
-      }])
-    };
-    const res = await fetch(`${url}/sessions/${sessionId}`, options);
-    if (res.ok) {
-      console.log(`Session added to goal ${goalId}`);
-    } else {
-      try {
-        const content = await res.json();
 
-        console.log("Operation failed: ", res.status, content);
-
-      } catch (error) {
-        if (200 <= res.status <= 300) {
-          console.log(`Request succeeded (${res.status})`);
-        } else {
-          console.log(`Request failed without error message (${res.status})`);
-        }
-        console.log("Error: response could not be parsed or no response given.");
-        console.log("Error message: ", error);
-      }
-    }
-  }
 
   return (
     <>
-      <h3>Session List</h3>
-      <table className="table table-dark table-bordered table-striped">
+      <h3 className="bg-dark p-2 m-0">Session List</h3>
+
+      <table className="table table-dark table-bordered table-striped m-0">
         <thead>
           <tr>
             <th>ID</th>
@@ -77,7 +48,15 @@ export default function SessionList({ sessions, goalId = null }) {
         </thead>
         <tbody>
           {sessions &&
-            sessions.map((ses) => (
+            sessions.map((ses) => {
+              const actions = [
+                  <Action key={'view' + ses.id} name={"view"} link={`/sessions/${ses.id}`} />,
+                  <Action key={'edit' + ses.id} name="edit" link={`/sessions/edit/${ses.id}`} />,
+                  ses.goalId
+                      ? <Action key={'remove' + ses.id} name={"remove"} link={`/sessions/delete/${ses.id}`} />
+                      : <Action key={'add' + ses.id} name={"add"} clicker={() => updateHandler(ses.id, goalId)} />,
+              ]
+              return (
               <tr key={ses.id}>
                 <td>{ses.code}</td>
                 <td>{ses.date}</td>
@@ -93,21 +72,22 @@ export default function SessionList({ sessions, goalId = null }) {
                 {/* <td>{ses.scene.code}</td> */}
                 <td>{ses.type}</td>
                 <td>
-                  <a href={`/sessions/${ses.id}`}>View</a>&nbsp;|&nbsp;
-                  <a href={`/sessions/edit/${ses.id}`}>Edit</a>&nbsp;|&nbsp;
-                  {ses.goalId ? (<a
-                      href={`/sessions/delete/${ses.id}`}
-                      className="link-danger"
-                  >
-                    Remove
-                  </a>) : (
-                      <button className="btn btn-link" onClick={() => handleUpdateGoal(ses.id, goalId)}>Add Session</button>
-                    )}
+                  {actions}
+                  {/*<a href={`/sessions/${ses.id}`}>View</a>&nbsp;|&nbsp;*/}
+                  {/*<a href={`/sessions/edit/${ses.id}`}>Edit</a>&nbsp;|&nbsp;*/}
+                  {/*{ses.goalId ? (<a*/}
+                  {/*    href={`/sessions/delete/${ses.id}`}*/}
+                  {/*    className="link-danger"*/}
+                  {/*>*/}
+                  {/*  Remove*/}
+                  {/*</a>) : (*/}
+                  {/*    <button className="btn btn-link" onClick={() => handleUpdateGoal(ses.id, goalId)}>Add Session</button>*/}
+                  {/*  )}*/}
 
 
                 </td>
               </tr>
-            ))}
+            )})}
         </tbody>
       </table>
     </>

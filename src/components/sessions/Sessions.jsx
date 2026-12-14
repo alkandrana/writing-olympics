@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import SessionList from "./SessionList.jsx";
+import Action from "../ui/Actions.jsx";
 
 export default function Sessions() {
   const {goalId} = useParams();
   const [sessions, setSessions] = useState([]);
+  const [sesChange, setSesChange] = useState(false);
   const navigate = useNavigate();
   const url = import.meta.env.VITE_API_URL;
 
@@ -16,6 +18,7 @@ export default function Sessions() {
         content = content.filter(ses => !ses.goalId)
         content.sort((a, b) => b.date.localeCompare(a.date));
         setSessions(content);
+        setSesChange(false);
         console.log("Successfully fetched all sessions: ", content);
       } else if (res.status === 401) {
         console.log("Authentication expired. Redirecting to login...");
@@ -34,7 +37,7 @@ export default function Sessions() {
       }
     };
     fetchSessions();
-  }, []);
+  }, [sesChange]);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -79,6 +82,41 @@ export default function Sessions() {
     setSessions(filteredSessions);
   };
 
+  async function handleUpdateGoal(sessionId, goalId) {
+    const options = {
+      method: "PATCH",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify([{
+        path: "/goalId",
+        op: "replace",
+        value: goalId
+      }])
+    };
+    const res = await fetch(`${url}/sessions/${sessionId}`, options);
+    if (res.ok) {
+      console.log(`Session added to goal ${goalId}`);
+      setSesChange(true);
+    } else {
+      try {
+        const content = await res.json();
+
+        console.log("Operation failed: ", res.status, content);
+
+      } catch (error) {
+        if (200 <= res.status <= 300) {
+          console.log(`Request succeeded (${res.status})`);
+        } else {
+          console.log(`Request failed without error message (${res.status})`);
+        }
+        console.log("Error: response could not be parsed or no response given.");
+        console.log("Error message: ", error);
+      }
+    }
+  }
+
   return sessions.length > 0 ? (
     <>
       <form onSubmit={handleSearch}>
@@ -90,7 +128,7 @@ export default function Sessions() {
         <input type="text" name="project" id="project" /> */}
         <button type="submit">Search</button>
       </form>
-      <SessionList sessions={sessions} goalId={goalId} />
+      <SessionList sessions={sessions} goalId={goalId} updateHandler={handleUpdateGoal} />
     </>
   ) : (
     <SessionList />

@@ -9,9 +9,9 @@ export default function Card({record, title, recordType}) {
                 <h5 className="card-title">{title}</h5>
                 <ul className="card-body list-unstyled">
                     {Object.keys(record).map((key, index) => {
-                        if (key == "progress"){
+                        if (key === "progress"){
                             return (
-                                <li className="p-1">
+                                <li key={index} className="p-1">
                                     Progress: {record[key]}%
                                     <ProgressBar percent={record[key]} />
                                 </li>
